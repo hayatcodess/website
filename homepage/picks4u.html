@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>picks4u | Custom Gifting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- KOREAN STYLE MINIMALIST CSS --- */
+        :root {
+            --bg-color: #FAFAFA;
+            --text-main: #333333;
+            --text-light: #777777;
+            --accent-pink: #FFD1D1;
+            --accent-blue: #D1E8FF;
+            --white: #FFFFFF;
+            --border-radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Navbar */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 100;}
+        .logo { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+        .nav-links span { margin: 0 15px; cursor: pointer; font-weight: 500; transition: color 0.2s;}
+        .nav-links span:hover { color: #FF9B9B; }
+        .cart-btn { background: var(--text-main); color: var(--white); padding: 8px 20px; border-radius: 20px; cursor: pointer; }
+
+        /* Sections */
+        section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 28px; margin-bottom: 30px; text-align: center; font-weight: 600;}
+
+        /* Hero */
+        .hero { text-align: center; padding: 100px 5%; background: linear-gradient(135deg, var(--accent-pink) 0%, var(--white) 100%); border-radius: 0 0 40px 40px;}
+        .hero h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero p { color: var(--text-light); margin-bottom: 30px; font-size: 18px; }
+
+        /* Grids */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: var(--white); padding: 20px; border-radius: var(--border-radius); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-img { height: 200px; background: var(--accent-blue); border-radius: var(--border-radius); margin-bottom: 15px; }
+        .card h3 { margin-bottom: 10px; }
+        .card p { color: var(--text-light); margin-bottom: 15px; }
+        .btn { background: var(--accent-pink); border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: 500; width: 100%; transition: background 0.2s;}
+        .btn:hover { background: #FFB5B5; }
+
+        /* Custom Builder Form */
+        .custom-box { background: var(--white); padding: 40px; border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 10px; outline: none; font-family: inherit; }
+        input[type="file"] { border: none; padding: 0; }
+        .fee-notice { font-size: 14px; color: var(--text-light); margin-top: 5px; }
+
+        /* Modals (Cart & Login) */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 200; justify-content: center; align-items: center; }
+        .modal-content { background: var(--white); padding: 30px; border-radius: var(--border-radius); width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;}
+        .close { float: right; cursor: pointer; font-size: 24px; font-weight: bold; color: var(--text-light); }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        
+        /* Instagram Section */
+        .insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .insta-post { aspect-ratio: 1; background: #eee; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-light); }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px; background: var(--white); margin-top: 40px; color: var(--text-light); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">picks4u.</div>
+        <div class="nav-links">
+            <span onclick="document.getElementById('trending').scrollIntoView()">Trending</span>
+            <span onclick="document.getElementById('custom').scrollIntoView()">Custom Gifts</span>
+            <span onclick="openModal('loginModal')">Login / Sign Up</span>
+            <span class="cart-btn" onclick="openModal('cartModal')">Cart (<span id="cartCount">0</span>)</span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>You imagine it. We bring it to life.</h1>
+        <p>Curated gift baskets, birthday bags, and custom jewelry tailored to your taste.</p>
+    </div>
+
+    <!-- Trending Orders -->
+    <section id="trending">
+        <h2>Trending Orders</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://i.pinimg.com/1200x/53/f7/dd/53f7dd375f55e70b308e6fabbbd47141.jpg'); background-size: cover; background-position: center;"></div>
+                <h3>The "Self-Care" Basket</h3>
+                <p>$45.00</p>
+                <button class="btn" onclick="addToCart('Self-Care Basket', 45)">Add to Cart</button>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://i.pinimg.com/736x/69/df/c6/69dfc6b7fbc58788c4405caaa9933653.jpg'); background-size: cover; background-position: center;"></div>
+                <h3>Classic Birthday Bag</h3>
+                <p>$35.00</p>
+                <button class="btn" onclick="addToCart('Birthday Bag', 35)">Add to Cart</button>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://i.pinimg.com/1200x/dd/9d/70/dd9d7064c74d7f8b03074b3260052899.jpg'); background-size: cover; background-position: center;"></div>
+                <h3>Minimalist Jewelry Taste</h3>
+                <p>$55.00</p>
+                <button class="btn" onclick="addToCart('Jewelry Taste', 55)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Order Section -->
+    <section id="custom">
+        <h2>Build a Custom Gift</h2>
+        <div class="custom-box">
+            <div class="form-group">
+                <label>Base Gift Type</label>
+                <select id="customType">
+                    <option value="Gift Basket">Gift Basket</option>
+                    <option value="Birthday Bag">Birthday Bag</option>
+                    <option value="Jewelry Taste">Jewelry Taste</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Color Theme</label>
+                <input type="text" id="customColor" placeholder="e.g., Pastel Pink, Earthy Neutrals">
+            </div>
+            <div class="form-group">
+                <label>Inspiration Images</label>
+                <input type="file" multiple>
+            </div>
+            <div class="form-group">
+                <label>Notes / Ideas : Be specific about your vision!</label>
+                <textarea id="customNotes" rows="3" placeholder="Tell us exactly what you want..."></textarea>
+            </div>
+            <p class="fee-notice">* A $20 custom service fee will be applied today. We will quote you the final product price via email.</p>
+            <button class="btn" onclick="addCustomToCart()" style="margin-top: 15px;">Start Custom Order ($20 Fee)</button>
+        </div>
+    </section>
+
+    <!-- Messaging / Contact -->
+    <section>
+        <h2>Message Us</h2>
+        <div class="custom-box">
+            <!-- To make this work, replace YOUR_EMAIL with your email in a Formspree action link -->
+            <form action="https://formspree.io/f/xykrwbea" method="POST">
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Instagram Placeholder -->
+    <section>
+        <h2>@picks4u.gifts on Instagram</h2>
+        <div class="insta-grid">
+            <img src="https://i.pinimg.com/1200x/dd/9d/70/dd9d7064c74d7f8b03074b3260052899.jpg" class="insta-post" style="object-fit: cover; width: 100%;">
+            <img src="https://i.pinimg.com/736x/69/df/c6/69dfc6b7fbc58788c4405caaa9933653.jpg" class="insta-post" style="object-fit: cover; width: 100%;">
+            <img src="https://i.pinimg.com/736x/8d/9d/14/8d9d144f367232120828308250076efc.jpg" class="insta-post" style="object-fit: cover; width: 100%;">
+            <img src="https://i.pinimg.com/1200x/53/f7/dd/53f7dd375f55e70b308e6fabbbd47141.jpg" class="insta-post" style="object-fit: cover; width: 100%;">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 picks4u.gifts. All rights reserved. Designed with love.</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems">
+                <p>Your cart is empty.</p>
+            </div>
+            <h3 style="margin-top: 20px;">Total: $<span id="cartTotal">0</span></h3>
+            
+            <form action="https://formspree.io/f/xykrwbea" method="POST" style="margin-top: 20px;">
+                <input type="hidden" id="cartDataInput" name="Order Details">
+                <input type="email" name="Customer Email" placeholder="Your Email" required style="margin-bottom: 10px;">
+                <button type="submit" class="btn" onclick="prepareCheckout()" style="background: var(--text-main); color: white;">Checkout & Email Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Welcome Back</h2>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="hello@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="btn">Login</button>
+            <p style="text-align: center; margin-top: 15px; font-size: 14px;">Don't have an account? <a href="#" style="color: var(--accent-pink);">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let cart = [];
+
+        // Modal Logic
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Cart Logic
+        function addToCart(name, price, details = "") {
+            cart.push({ name, price, details });
+            updateCartUI();
+            alert(`Added ${name} to cart!`);
+        }
+
+        function addCustomToCart() {
+            const type = document.getElementById('customType').value;
+            const color = document.getElementById('customColor').value;
+            const notes = document.getElementById('customNotes').value;
+            
+            const details = `Theme: ${color} | Notes: ${notes}`;
+            addToCart(`Custom ${type} (Service Fee)`, 20, details);
+            
+            // Clear form
+            document.getElementById('customColor').value = '';
+            document.getElementById('customNotes').value = '';
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const cartItemsDiv = document.getElementById('cartItems');
+            let total = 0;
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+            } else {
+                cartItemsDiv.innerHTML = '';
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItemsDiv.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <div style="font-size: 12px; color: #777;">${item.details}</div>
+                            </div>
+                            <div>$${item.price}</div>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cartTotal').innerText = total;
+        }
+
+        // Prep data for email submission
+        function prepareCheckout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                event.preventDefault();
+                return;
+            }
+            // Convert cart array into a readable string for your email
+            const cartString = cart.map(item => `${item.name} ($${item.price}) - ${item.details}`).join(" || ");
+            document.getElementById('cartDataInput').value = cartString;
+        }
+    </script>
+</body>
+</html>
